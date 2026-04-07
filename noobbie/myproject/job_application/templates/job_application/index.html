@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Tour 2026 - Ticket Booking</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:#0a0a0f;color:#fff;font-family:'Outfit',sans-serif;min-height:100vh;overflow-x:hidden;}
+  
+  .hero{position:relative;height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;}
+  .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 40%,#3a0a6e 0%,#1a0535 40%,#0a0a0f 100%);}
+  .hero-particles{position:absolute;inset:0;pointer-events:none;}
+  .particle{position:absolute;border-radius:50%;animation:float linear infinite;}
+  @keyframes float{0%{transform:translateY(100%) scale(0);opacity:0;}20%{opacity:1;}80%{opacity:1;}100%{transform:translateY(-120px) scale(1.5);opacity:0;}}
+  .spotlight{position:absolute;top:-80px;width:200px;height:400px;background:linear-gradient(180deg,rgba(180,100,255,0.18) 0%,transparent 100%);border-radius:50%;filter:blur(30px);}
+  .spotlight-l{left:20%;transform:rotate(-15deg);animation:swing1 4s ease-in-out infinite alternate;}
+  .spotlight-r{right:20%;transform:rotate(15deg);animation:swing2 3.5s ease-in-out infinite alternate;}
+  @keyframes swing1{0%{transform:rotate(-15deg);}100%{transform:rotate(10deg);}}
+  @keyframes swing2{0%{transform:rotate(15deg);}100%{transform:rotate(-10deg);}}
+  
+  .hero-content{position:relative;z-index:2;text-align:center;}
+  .artist-badge{display:inline-block;font-size:11px;letter-spacing:4px;color:#c084fc;text-transform:uppercase;border:1px solid rgba(192,132,252,0.4);padding:6px 20px;border-radius:100px;margin-bottom:20px;backdrop-filter:blur(10px);background:rgba(192,132,252,0.08);animation:fadeDown 0.8s ease;}
+  @keyframes fadeDown{from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);}}
+  .hero-title{font-family:'Bebas Neue',sans-serif;font-size:80px;line-height:0.9;letter-spacing:2px;background:linear-gradient(135deg,#fff 30%,#c084fc 70%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:fadeUp 0.8s 0.2s ease both;}
+  .hero-subtitle{font-size:13px;letter-spacing:6px;color:rgba(255,255,255,0.5);margin-top:14px;text-transform:uppercase;animation:fadeUp 0.8s 0.4s ease both;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+  .hero-date{display:flex;align-items:center;gap:12px;margin-top:20px;justify-content:center;animation:fadeUp 0.8s 0.5s ease both;}
+  .hero-date span{font-size:12px;letter-spacing:3px;color:rgba(255,255,255,0.6);}
+  .hero-date .dot{width:4px;height:4px;border-radius:50%;background:#c084fc;}
+
+  .countdown{display:flex;gap:0;margin-top:24px;animation:fadeUp 0.8s 0.6s ease both;}
+  .cd-item{text-align:center;padding:0 16px;border-right:1px solid rgba(255,255,255,0.1);}
+  .cd-item:last-child{border-right:none;}
+  .cd-num{font-family:'Bebas Neue',sans-serif;font-size:32px;color:#c084fc;line-height:1;}
+  .cd-label{font-size:9px;letter-spacing:2px;color:rgba(255,255,255,0.4);margin-top:2px;}
+
+  .nav-tabs{display:flex;gap:0;background:rgba(255,255,255,0.05);border-radius:12px;padding:4px;margin:24px auto 0;width:fit-content;animation:fadeUp 0.8s 0.7s ease both;}
+  .nav-tab{padding:8px 24px;border-radius:8px;font-size:12px;letter-spacing:2px;cursor:pointer;transition:all 0.3s;color:rgba(255,255,255,0.5);border:none;background:transparent;font-family:'Outfit',sans-serif;}
+  .nav-tab.active{background:linear-gradient(135deg,#7c3aed,#c084fc);color:#fff;font-weight:600;}
+  .nav-tab:hover:not(.active){color:#fff;background:rgba(255,255,255,0.08);}
+
+  .content{max-width:1100px;margin:0 auto;padding:32px 24px 60px;}
+
+  .section-header{display:flex;align-items:center;gap:12px;margin-bottom:28px;}
+  .section-label{font-size:11px;letter-spacing:4px;color:#c084fc;text-transform:uppercase;}
+  .section-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(192,132,252,0.4),transparent);}
+
+  .venue-map{width:100%;background:linear-gradient(180deg,rgba(124,58,237,0.1) 0%,rgba(10,10,15,0.8) 100%);border-radius:16px;border:1px solid rgba(124,58,237,0.3);padding:32px 24px;margin-bottom:32px;position:relative;overflow:hidden;}
+  .stage-label{text-align:center;margin-bottom:32px;}
+  .stage-bar{background:linear-gradient(90deg,transparent,rgba(192,132,252,0.5),transparent);height:3px;border-radius:2px;margin-bottom:8px;}
+  .stage-text{font-size:11px;letter-spacing:6px;color:rgba(255,255,255,0.4);}
+
+  .zones-grid{display:grid;gap:12px;}
+  .zone-row{display:grid;gap:12px;}
+  .zone-vip{grid-template-columns:1fr 1fr;}
+  .zone-gold{grid-template-columns:1fr;}
+
+  .zone-card{border-radius:12px;padding:20px 24px;cursor:pointer;transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1);position:relative;overflow:hidden;border:2px solid transparent;}
+  .zone-card:hover{transform:translateY(-4px) scale(1.02);}
+  .zone-card.selected{border-color:rgba(255,255,255,0.6);transform:translateY(-4px) scale(1.02);}
+  .zone-card.selected::after{content:'✓ เลือกแล้ว';position:absolute;top:10px;right:14px;font-size:10px;letter-spacing:1px;font-weight:600;}
+
+  .zone-vip-a1{background:linear-gradient(135deg,#7c2d12,#dc2626);color:#fff;}
+  .zone-vip-a1.selected::after{color:#fca5a5;}
+  .zone-vip-a2{background:linear-gradient(135deg,#7c2d12,#b91c1c);color:#fff;}
+  .zone-vip-a2.selected::after{color:#fca5a5;}
+  .zone-gold-b{background:linear-gradient(135deg,#78350f,#d97706);color:#1c1004;}
+  .zone-gold-b.selected::after{color:#92400e;}
+
+  .zone-name{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:2px;}
+  .zone-price{font-size:14px;font-weight:600;margin-top:4px;opacity:0.85;}
+  .zone-perks{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
+  .zone-perk{font-size:10px;letter-spacing:1px;padding:3px 10px;border-radius:100px;background:rgba(0,0,0,0.2);opacity:0.8;}
+
+  .booking-panel{background:rgba(255,255,255,0.03);border:1px solid rgba(124,58,237,0.3);border-radius:20px;padding:28px;animation:slideIn 0.4s ease;}
+  @keyframes slideIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+  .panel-title{font-size:11px;letter-spacing:4px;color:rgba(255,255,255,0.4);margin-bottom:20px;text-transform:uppercase;}
+  
+  .qty-selector{display:flex;align-items:center;gap:0;background:rgba(255,255,255,0.05);border-radius:10px;overflow:hidden;width:fit-content;margin:12px 0 20px;}
+  .qty-btn{width:40px;height:40px;border:none;background:transparent;color:#c084fc;font-size:20px;cursor:pointer;transition:background 0.2s;display:flex;align-items:center;justify-content:center;}
+  .qty-btn:hover{background:rgba(192,132,252,0.15);}
+  .qty-num{width:48px;text-align:center;font-family:'Bebas Neue',sans-serif;font-size:24px;color:#fff;}
+
+  .price-breakdown{border-top:1px solid rgba(255,255,255,0.08);padding-top:16px;margin-top:8px;}
+  .price-row{display:flex;justify-content:space-between;font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:8px;}
+  .price-row.total{color:#fff;font-size:18px;font-family:'Bebas Neue',sans-serif;letter-spacing:1px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.15);}
+
+  .book-btn{width:100%;padding:16px;border:none;border-radius:12px;background:linear-gradient(135deg,#7c3aed,#c084fc);color:#fff;font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;cursor:pointer;margin-top:20px;position:relative;overflow:hidden;transition:transform 0.2s,box-shadow 0.2s;}
+  .book-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.2),transparent);opacity:0;transition:opacity 0.3s;}
+  .book-btn:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(124,58,237,0.5);}
+  .book-btn:hover::before{opacity:1;}
+  .book-btn:active{transform:scale(0.98);}
+
+  .seat-picker{margin:16px 0;}
+  .seat-label{font-size:11px;letter-spacing:2px;color:rgba(255,255,255,0.4);margin-bottom:10px;}
+  .seat-row{display:flex;gap:6px;flex-wrap:wrap;}
+  .seat{width:28px;height:28px;border-radius:5px;border:1px solid rgba(255,255,255,0.15);cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;font-size:9px;color:rgba(255,255,255,0.3);}
+  .seat:hover{border-color:#c084fc;background:rgba(192,132,252,0.15);color:#c084fc;}
+  .seat.taken{background:rgba(255,255,255,0.05);cursor:not-allowed;border-color:transparent;}
+  .seat.mine{background:#7c3aed;border-color:#c084fc;color:#fff;}
+
+  .perks-section{margin-top:28px;}
+  .perks-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;}
+  .perk-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:16px;}
+  .perk-icon{font-size:20px;margin-bottom:8px;}
+  .perk-name{font-size:12px;font-weight:600;color:#fff;margin-bottom:4px;}
+  .perk-desc{font-size:11px;color:rgba(255,255,255,0.4);line-height:1.5;}
+
+  .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);background:linear-gradient(135deg,#7c3aed,#c084fc);padding:14px 28px;border-radius:100px;font-size:14px;font-weight:600;letter-spacing:1px;transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1);z-index:999;pointer-events:none;}
+  .toast.show{transform:translateX(-50%) translateY(0);}
+
+  .tab-content{display:none;}
+  .tab-content.active{display:block;}
+
+  .tickets-layout{display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:start;}
+
+  /* ============================================
+     LINEUP SECTION - RAPPER STYLE REDESIGN
+  ============================================ */
+
+  .lineup-hero-banner {
+    position: relative;
+    background: linear-gradient(135deg, #0d0014 0%, #1a0035 50%, #0a0a0f 100%);
+    border-radius: 20px;
+    padding: 40px 36px 32px;
+    margin-bottom: 40px;
+    overflow: hidden;
+    border: 1px solid rgba(192,132,252,0.15);
+  }
+  .lineup-hero-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 60% 40% at 80% 50%, rgba(124,58,237,0.25) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 20% 50%, rgba(192,132,252,0.1) 0%, transparent 60%);
+  }
+  .lineup-hero-banner::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(192,132,252,0.5), transparent);
+  }
+  .lhb-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .lhb-text {}
+  .lhb-eyebrow {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #c084fc;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .lhb-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    line-height: 0.9;
+    background: linear-gradient(135deg, #fff 20%, #c084fc 60%, #e879f9 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 2px;
+  }
+  .lhb-meta {
+    display: flex;
+    gap: 20px;
+    margin-top: 14px;
+  }
+  .lhb-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.45);
+  }
+  .lhb-meta-item span:first-child { color: #c084fc; font-size: 14px; }
+  .lhb-right {
+    display: flex;
+    gap: 12px;
+  }
+  .lhb-stat {
+    text-align: center;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px;
+    padding: 16px 20px;
+  }
+  .lhb-stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: #c084fc;
+    line-height: 1;
+  }
+  .lhb-stat-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.3);
+    margin-top: 4px;
+  }
+
+  /* Headliner big card */
+  .headliner-section {
+    margin-bottom: 32px;
+  }
+  .headliner-card {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #0d0d1a;
+    border: 1px solid rgba(192,132,252,0.25);
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-height: 340px;
+    cursor: pointer;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .headliner-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 30px 80px rgba(124,58,237,0.4);
+  }
+  .headliner-img-wrap {
+    position: relative;
+    overflow: hidden;
+  }
+  .headliner-img-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 60%, #0d0d1a 100%),
+                linear-gradient(0deg, rgba(0,0,0,0.3) 0%, transparent 60%);
+  }
+  .headliner-avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.85) contrast(1.1);
+    transition: transform 0.6s ease;
+  }
+  .headliner-card:hover .headliner-avatar {
+    transform: scale(1.06);
+  }
+  /* Fallback SVG avatar for headliner */
+  .avatar-fallback-hl {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1a0035, #3a0a6e);
+    position: relative;
+    overflow: hidden;
+  }
+  .avatar-fallback-hl::before {
+    content: '';
+    position: absolute;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(192,132,252,0.3) 0%, transparent 70%);
+    top: 20%; left: 50%; transform: translateX(-50%);
+  }
+
+  .headliner-body {
+    padding: 36px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+  .hl-crown {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .hl-crown-badge {
+    background: linear-gradient(135deg, #7c3aed, #c084fc);
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 100px;
+    text-transform: uppercase;
+  }
+  .hl-crown-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(192,132,252,0.5), transparent);
+  }
+  .hl-time-tag {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.06);
+    padding: 4px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .hl-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    line-height: 0.9;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, #ffffff 0%, #e2c4ff 60%, #c084fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+  }
+  .hl-origin {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .hl-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .hl-tag {
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 5px 14px;
+    border-radius: 100px;
+    border: 1px solid rgba(192,132,252,0.35);
+    color: rgba(192,132,252,0.9);
+    background: rgba(124,58,237,0.08);
+  }
+  .hl-stats {
+    display: flex;
+    gap: 24px;
+  }
+  .hl-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .hl-stat-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: #fff;
+    letter-spacing: 1px;
+  }
+  .hl-stat-key {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.3);
+    text-transform: uppercase;
+  }
+  .hl-glow {
+    position: absolute;
+    right: -60px; top: 50%;
+    transform: translateY(-50%);
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(124,58,237,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  /* Supporting acts grid */
+  .support-section { margin-bottom: 32px; }
+  .support-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .support-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+  }
+  .support-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.1), transparent);
+  }
+
+  .artists-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .artist-card {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.07);
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    group: true;
+  }
+  .artist-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: rgba(192,132,252,0.4);
+    box-shadow: 0 20px 50px rgba(124,58,237,0.3);
+  }
+
+  .artist-img-wrap {
+    position: relative;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+  }
+  .artist-img-wrap::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 70%;
+    background: linear-gradient(0deg, rgba(10,10,15,0.98) 0%, rgba(10,10,15,0.6) 50%, transparent 100%);
+  }
+
+  /* Unique gradient avatars per artist */
+  .avatar-bg {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+    min-height: 240px;
+  }
+  .avatar-bg-1 { background: linear-gradient(160deg, #0a0a0f 0%, #1c0a2e 40%, #3b1060 100%); }
+  .avatar-bg-2 { background: linear-gradient(160deg, #0a0a0f 0%, #0f1a2e 40%, #0d3060 100%); }
+  .avatar-bg-3 { background: linear-gradient(160deg, #0a0a0f 0%, #1a0f10 40%, #3d0f14 100%); }
+  .avatar-bg-4 { background: linear-gradient(160deg, #0a0a0f 0%, #0f1a10 40%, #0f3d18 100%); }
+  .avatar-bg-5 { background: linear-gradient(160deg, #0a0a0f 0%, #1a150a 40%, #3d2d0a 100%); }
+  .avatar-bg-6 { background: linear-gradient(160deg, #0a0a0f 0%, #0f0a1a 40%, #1e0d3d 100%); }
+
+  .avatar-figure {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 95%;
+  }
+
+  /* Rapper silhouette SVG */
+  .rapper-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .avatar-glow {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    filter: blur(30px);
+    opacity: 0.5;
+    transition: opacity 0.4s;
+  }
+  .artist-card:hover .avatar-glow { opacity: 0.9; }
+
+  .avatar-accent {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    z-index: 2;
+    font-weight: 600;
+  }
+  .accent-hype { background: rgba(220,38,38,0.8); color: #fff; border: 1px solid rgba(255,100,100,0.5); }
+  .accent-new  { background: rgba(124,58,237,0.8); color: #fff; border: 1px solid rgba(192,132,252,0.5); }
+  .accent-live { background: rgba(5,150,105,0.8); color: #fff; border: 1px solid rgba(52,211,153,0.5); }
+
+  .artist-body {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 20px 18px 18px;
+    z-index: 2;
+  }
+  .artist-time-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 8px;
+  }
+  .artist-time-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: #c084fc;
+    animation: pulse-dot 1.5s ease-in-out infinite;
+  }
+  @keyframes pulse-dot {
+    0%,100%{opacity:1;transform:scale(1);}
+    50%{opacity:0.4;transform:scale(0.6);}
+  }
+  .artist-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 1px;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .artist-type {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  .artist-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .artist-tag {
+    font-size: 9px;
+    letter-spacing: 1px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.07);
+    color: rgba(255,255,255,0.5);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  /* Timeline row */
+  .timeline-section {
+    margin-top: 12px;
+  }
+  .timeline-row {
+    display: flex;
+    gap: 0;
+    position: relative;
+    padding: 0 0 0 16px;
+  }
+  .timeline-row::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 24px;
+    bottom: 24px;
+    width: 1px;
+    background: linear-gradient(180deg, rgba(192,132,252,0.5), rgba(192,132,252,0.1));
+  }
+  .timeline-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    border-radius: 12px;
+    width: 100%;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.05);
+    margin-bottom: 8px;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -22px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(192,132,252,0.4);
+    border: 1px solid #c084fc;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .timeline-item:hover {
+    background: rgba(124,58,237,0.08);
+    border-color: rgba(124,58,237,0.25);
+    transform: translateX(4px);
+  }
+  .tl-time {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: rgba(255,255,255,0.25);
+    min-width: 68px;
+  }
+  .tl-info { flex: 1; }
+  .tl-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 2px;
+  }
+  .tl-type {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #c084fc;
+  }
+  .tl-dur {
+    font-size: 10px;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 1px;
+  }
+  .tl-badge-main {
+    background: linear-gradient(135deg,#7c3aed,#c084fc);
+    font-size: 9px;
+    letter-spacing: 2px;
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* ============ INFO / FAQ (unchanged) ============ */
+  .faq-item{border-bottom:1px solid rgba(255,255,255,0.07);padding:16px 0;cursor:pointer;}
+  .faq-q{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:rgba(255,255,255,0.8);}
+  .faq-arrow{color:#c084fc;font-size:18px;transition:transform 0.3s;}
+  .faq-a{font-size:13px;color:rgba(255,255,255,0.4);line-height:1.7;max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.3s;}
+  .faq-item.open .faq-arrow{transform:rotate(45deg);}
+  .faq-item.open .faq-a{max-height:200px;padding-top:12px;}
+  .contact-box{margin-top:32px;background:rgba(124,58,237,0.1);border:1px solid rgba(124,58,237,0.3);border-radius:16px;padding:24px;}
+
+  @media(max-width:768px){
+    .hero-title{font-size:52px;}
+    .tickets-layout{grid-template-columns:1fr;}
+    .zone-vip{grid-template-columns:1fr;}
+    .perks-grid{grid-template-columns:1fr;}
+    .artists-grid{grid-template-columns:1fr 1fr;}
+    .headliner-card{grid-template-columns:1fr;}
+    .headliner-img-wrap{height:240px;}
+    .lhb-inner{flex-direction:column;gap:24px;}
+    .lhb-title{font-size:40px;}
+  }
+  @media(max-width:480px){
+    .artists-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-particles" id="particles"></div>
+  <div class="spotlight spotlight-l"></div>
+  <div class="spotlight spotlight-r"></div>
+  <div class="hero-content">
+    <div class="artist-badge">WORLD TOUR 2026</div>
+    <div class="hero-title">WORLD TOUR</div>
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:48px;line-height:0.9;background:linear-gradient(135deg,#c084fc,#e879f9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">2026</div>
+    <div class="hero-date">
+      <span>RAJAMANGALA STADIUM</span>
+      <div class="dot"></div>
+      <span>07 APRIL 2026</span>
+      <div class="dot"></div>
+      <span>BANGKOK</span>
+    </div>
+    <div class="countdown" id="countdown">
+      <div class="cd-item"><div class="cd-num" id="cd-days">00</div><div class="cd-label">DAYS</div></div>
+      <div class="cd-item"><div class="cd-num" id="cd-hours">00</div><div class="cd-label">HRS</div></div>
+      <div class="cd-item"><div class="cd-num" id="cd-mins">00</div><div class="cd-label">MIN</div></div>
+      <div class="cd-item"><div class="cd-num" id="cd-secs">00</div><div class="cd-label">SEC</div></div>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="switchTab('tickets',this)">TICKETS</button>
+      <button class="nav-tab" onclick="switchTab('lineup',this)">LINEUP</button>
+      <button class="nav-tab" onclick="switchTab('info',this)">INFO</button>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- TAB: TICKETS -->
+  <div id="tab-tickets" class="tab-content active">
+    <div class="tickets-layout">
+      <div>
+        <div class="section-header">
+          <span class="section-label">เลือกโซน</span>
+          <div class="section-line"></div>
+        </div>
+        <div class="venue-map">
+          <div class="stage-label">
+            <div class="stage-bar"></div>
+            <div class="stage-text">★ STAGE / เวที ★</div>
+          </div>
+          <div class="zones-grid">
+            <div class="zone-row zone-vip">
+              <div class="zone-card zone-vip-a1" onclick="selectZone(this,'VIP A1',6500)">
+                <div class="zone-name">VIP A1</div>
+                <div class="zone-price">6,500 THB</div>
+                <div class="zone-perks">
+                  <span class="zone-perk">แถวหน้าสุด</span>
+                  <span class="zone-perk">ลายเซ็น</span>
+                  <span class="zone-perk">ของที่ระลึก</span>
+                </div>
+              </div>
+              <div class="zone-card zone-vip-a2" onclick="selectZone(this,'VIP A2',6500)">
+                <div class="zone-name">VIP A2</div>
+                <div class="zone-price">6,500 THB</div>
+                <div class="zone-perks">
+                  <span class="zone-perk">แถวหน้า</span>
+                  <span class="zone-perk">ของที่ระลึก</span>
+                </div>
+              </div>
+            </div>
+            <div class="zone-row zone-gold">
+              <div class="zone-card zone-gold-b" onclick="selectZone(this,'GOLD B',4500)">
+                <div class="zone-name">GOLD B</div>
+                <div class="zone-price">4,500 THB</div>
+                <div class="zone-perks">
+                  <span class="zone-perk" style="background:rgba(0,0,0,0.15);">โซนยืน</span>
+                  <span class="zone-perk" style="background:rgba(0,0,0,0.15);">วิวดีมาก</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="perks-section">
+          <div class="section-header">
+            <span class="section-label">สิทธิพิเศษ VIP</span>
+            <div class="section-line"></div>
+          </div>
+          <div class="perks-grid">
+            <div class="perk-card"><div class="perk-icon">🎤</div><div class="perk-name">Meet &amp; Greet</div><div class="perk-desc">พบกับศิลปินก่อนการแสดง สำหรับโซน VIP เท่านั้น</div></div>
+            <div class="perk-card"><div class="perk-icon">📸</div><div class="perk-name">ถ่ายรูปคู่</div><div class="perk-desc">ถ่ายรูปกับศิลปิน รับภาพ 4R พร้อมกรอบ</div></div>
+            <div class="perk-card"><div class="perk-icon">🎁</div><div class="perk-name">Exclusive Kit</div><div class="perk-desc">เสื้อ Exclusive + โปสเตอร์ลายเซ็น + ป้ายชื่อพิเศษ</div></div>
+            <div class="perk-card"><div class="perk-icon">🍹</div><div class="perk-name">Lounge VIP</div><div class="perk-desc">ห้อง VIP Lounge พร้อมเครื่องดื่มและอาหารว่าง</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="booking-panel">
+          <div class="panel-title">สรุปการจอง</div>
+          <div id="no-select" style="text-align:center;padding:32px 0;color:rgba(255,255,255,0.25);">
+            <div style="font-size:32px;margin-bottom:12px;">🎫</div>
+            <div style="font-size:12px;letter-spacing:2px;">เลือกโซนที่ต้องการ</div>
+          </div>
+          <div id="booking-detail" style="display:none;">
+            <div style="font-size:12px;color:rgba(255,255,255,0.4);letter-spacing:1px;margin-bottom:4px;">โซนที่เลือก</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:#c084fc;letter-spacing:2px;" id="panel-zone">-</div>
+            <div style="margin:16px 0 8px;font-size:11px;letter-spacing:2px;color:rgba(255,255,255,0.4);">จำนวนบัตร</div>
+            <div class="qty-selector">
+              <button class="qty-btn" onclick="changeQty(-1)">−</button>
+              <div class="qty-num" id="qty-display">1</div>
+              <button class="qty-btn" onclick="changeQty(1)">+</button>
+            </div>
+            <div class="seat-picker">
+              <div class="seat-label">เลือกที่นั่ง (ตัวอย่าง)</div>
+              <div class="seat-row" id="seat-row"></div>
+            </div>
+            <div class="price-breakdown">
+              <div class="price-row"><span>ราคาต่อบัตร</span><span id="unit-price">-</span></div>
+              <div class="price-row"><span>ค่าบริการ (5%)</span><span id="fee">-</span></div>
+              <div class="price-row total"><span>รวมทั้งหมด</span><span id="total-price" style="color:#c084fc;">-</span></div>
+            </div>
+            <button class="book-btn" onclick="confirmBooking()">จองบัตรเลย</button>
+            <div style="text-align:center;margin-top:12px;font-size:11px;color:rgba(255,255,255,0.25);">🔒 ชำระเงินปลอดภัย SSL</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: LINEUP (REDESIGNED) -->
+  <div id="tab-lineup" class="tab-content">
+
+    <!-- Hero Banner -->
+    <div class="lineup-hero-banner">
+      <div class="lhb-inner">
+        <div class="lhb-text">
+          <div class="lhb-eyebrow">★ Official Artist Lineup ★</div>
+          <div class="lhb-title">WORLD TOUR<br>2026</div>
+          <div class="lhb-meta">
+            <div class="lhb-meta-item"><span>📍</span><span>Rajamangala Stadium, Bangkok</span></div>
+            <div class="lhb-meta-item"><span>🗓</span><span>07 April 2026</span></div>
+          </div>
+        </div>
+        <div class="lhb-right">
+          <div class="lhb-stat"><div class="lhb-stat-num">6</div><div class="lhb-stat-label">ARTISTS</div></div>
+          <div class="lhb-stat"><div class="lhb-stat-num">5</div><div class="lhb-stat-label">HRS</div></div>
+          <div class="lhb-stat"><div class="lhb-stat-num">1</div><div class="lhb-stat-label">NIGHT</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HEADLINER -->
+    <div class="headliner-section">
+      <div class="support-header">
+        <div class="support-label">Headliner</div>
+        <div class="support-line"></div>
+      </div>
+      <div class="headliner-card">
+        <div class="headliner-img-wrap">
+          <img class="headliner-avatar"
+               src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=800&q=85&fit=crop&crop=top"
+               alt="Post Malone"
+               onerror="this.style.display='none'">
+        </div>
+        <div class="headliner-body">
+          <div class="hl-glow"></div>
+          <div class="hl-crown">
+            <div class="hl-crown-badge">★ HEADLINER</div>
+            <div class="hl-crown-line"></div>
+            <div class="hl-time-tag">19:30</div>
+          </div>
+          <div class="hl-name">POST<br>MALONE</div>
+          <div class="hl-origin">🇺🇸 SYRACUSE, NEW YORK · USA</div>
+          <div class="hl-tags">
+            <span class="hl-tag">HIP-HOP</span>
+            <span class="hl-tag">POP RAP</span>
+            <span class="hl-tag">TRAP</span>
+            <span class="hl-tag">R&amp;B</span>
+          </div>
+          <div class="hl-stats">
+            <div class="hl-stat">
+              <div class="hl-stat-val">120</div>
+              <div class="hl-stat-key">นาที</div>
+            </div>
+            <div class="hl-stat">
+              <div class="hl-stat-val">+30</div>
+              <div class="hl-stat-key">Hit Songs</div>
+            </div>
+            <div class="hl-stat">
+              <div class="hl-stat-val">70M+</div>
+              <div class="hl-stat-key">Monthly Listeners</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUPPORTING ACTS -->
+    <div class="support-section">
+      <div class="support-header">
+        <div class="support-label">Supporting Acts</div>
+        <div class="support-line"></div>
+      </div>
+
+      <div class="artists-grid">
+
+        <!-- Artist 1 -->
+        <div class="artist-card">
+          <div class="artist-img-wrap">
+            <div style="position:relative;aspect-ratio:3/4;overflow:hidden;background:linear-gradient(160deg,#04020a,#0a0518,#140a30);min-height:200px;">
+              <img style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;filter:saturate(0.88) contrast(1.08);"
+                   src="https://images.unsplash.com/photo-1522529599102-193c0d76b5b6?w=600&q=85&fit=crop&crop=top" alt="artist"
+                   onerror="this.style.display='none'">
+              <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,15,0.97) 0%,rgba(10,10,15,0.5) 45%,transparent 100%);pointer-events:none;"></div>
+            </div>
+          </div>
+          <div class="artist-body">
+            <div class="artist-time-pill"><div class="artist-time-dot"></div>18:00</div>
+            <div class="artist-name">TRAVIS SCOTT</div>
+            <div class="artist-type">SUPPORTING ACT · 45 MIN</div>
+            <div class="artist-tags">
+              <span class="artist-tag">TRAP</span>
+              <span class="artist-tag">PSYCHEDELIC</span>
+              <span class="artist-tag">ASTROWORLD</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Artist 2 -->
+        <div class="artist-card">
+          <div class="artist-img-wrap">
+            <div style="position:relative;aspect-ratio:3/4;overflow:hidden;background:linear-gradient(160deg,#080404,#1a0a0a,#2a0808);">
+              <img style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;filter:saturate(0.88) contrast(1.08);transition:transform 0.6s ease;"
+                   src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=85&fit=crop&crop=top" alt="artist"
+                   onerror="this.style.display='none'">
+              <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,15,0.97) 0%,rgba(10,10,15,0.5) 45%,transparent 100%);pointer-events:none;"></div>
+              <span class="avatar-accent accent-new" style="position:absolute;top:16px;right:16px;z-index:3;">NEW</span>
+            </div>
+          </div>
+          <div class="artist-body">
+            <div class="artist-time-pill"><div class="artist-time-dot"></div>18:50</div>
+            <div class="artist-name">21 SAVAGE</div>
+            <div class="artist-type">SUPPORTING ACT · 40 MIN</div>
+            <div class="artist-tags">
+              <span class="artist-tag">HIP-HOP</span>
+              <span class="artist-tag">MUMBLE RAP</span>
+              <span class="artist-tag">ATL</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Artist 3 -->
+        <div class="artist-card">
+          <div class="artist-img-wrap">
+            <div style="position:relative;aspect-ratio:3/4;overflow:hidden;background:linear-gradient(160deg,#020a04,#041a0a,#063018);">
+              <img style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;filter:saturate(0.88) contrast(1.08);transition:transform 0.6s ease;"
+                   src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&q=85&fit=crop&crop=top" alt="artist"
+                   onerror="this.style.display='none'">
+              <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,15,0.97) 0%,rgba(10,10,15,0.5) 45%,transparent 100%);pointer-events:none;"></div>
+              <span class="avatar-accent accent-live" style="position:absolute;top:16px;right:16px;z-index:3;">LIVE</span>
+            </div>
+          </div>
+          <div class="artist-body">
+            <div class="artist-time-pill"><div class="artist-time-dot"></div>17:15</div>
+            <div class="artist-name">GUNNA</div>
+            <div class="artist-type">SUPPORTING ACT · 35 MIN</div>
+            <div class="artist-tags">
+              <span class="artist-tag">MELODIC RAP</span>
+              <span class="artist-tag">TRAP</span>
+              <span class="artist-tag">DS4EVER</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- OPENERS -->
+    <div class="support-section">
+      <div class="support-header">
+        <div class="support-label">Openers &amp; DJ</div>
+        <div class="support-line"></div>
+      </div>
+      <div class="artists-grid" style="grid-template-columns:repeat(3,1fr);">
+
+        <!-- DJ -->
+        <div class="artist-card">
+          <div class="artist-img-wrap">
+            <div style="position:relative;overflow:hidden;background:linear-gradient(160deg,#0a0800,#1a1200,#2a1e00);min-height:200px;">
+              <img style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;filter:saturate(0.88) contrast(1.08);"
+                   src="https://images.unsplash.com/photo-1520813792240-56fc4a3765a7?w=600&q=85&fit=crop&crop=top"
+                   alt="DJ Khaled" onerror="this.style.display='none'">
+              <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,15,0.97) 0%,rgba(10,10,15,0.5) 45%,transparent 100%);pointer-events:none;"></div>
+            </div>
+          </div>
+          <div class="artist-body">
+            <div class="artist-time-pill"><div class="artist-time-dot"></div>17:00</div>
+            <div class="artist-name">DJ KHALED</div>
+            <div class="artist-type">OPENING DJ · 60 MIN</div>
+            <div class="artist-tags">
+              <span class="artist-tag">HIP-HOP</span>
+              <span class="artist-tag">ANTHEMS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Special guest 1 -->
+        <div class="artist-card">
+          <div class="artist-img-wrap">
+            <div style="position:relative;overflow:hidden;background:linear-gradient(160deg,#04020a,#0a0518,#140a30);min-height:200px;">
+              <img style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;filter:saturate(0.88) contrast(1.08);"
+                   src="https://images.unsplash.com/photo-1531891437562-4301cf35b7e4?w=600&q=85&fit=crop&crop=top"
+                   alt="Roddy Ricch" onerror="this.style.display='none'">
+              <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,15,0.97) 0%,rgba(10,10,15,0.5) 45%,transparent 100%);pointer-events:none;"></div>
+            </div>
+          </div>
+          <div class="artist-body">
+            <div class="artist-time-pill"><div class="artist-time-dot"></div>21:30</div>
+            <div class="artist-name">RODDY RICCH</div>
+            <div class="artist-type">SPECIAL GUEST · 30 MIN</div>
+            <div class="artist-tags">
+              <span class="artist-tag">WEST COAST</span>
+              <span class="artist-tag">MELODIC</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Encore -->
+        <div class="artist-card" style="border-color:rgba(192,132,252,0.25);background:rgba(124,58,237,0.05);">
+          <div class="artist-img-wrap">
+            <div style="position:relative;overflow:hidden;min-height:200px;background:linear-gradient(135deg,#0d0014,#1a0035,#0a0a0f);display:flex;align-items:center;justify-content:center;">
+              <div style="position:relative;z-index:2;text-align:center;">
+                <div style="font-family:'Bebas Neue',sans-serif;font-size:80px;color:rgba(192,132,252,0.2);line-height:1;">?</div>
+                <div style="font-size:9px;letter-spacing:4px;color:rgba(192,132,252,0.35);margin-top:4px;">TOP SECRET</div>
+              </div>
+              <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 40%,rgba(124,58,237,0.2) 0%,transparent 70%);"></div>
+            </div>
+          </div>
+          <div class="artist-body">
+            <div class="artist-time-pill"><div class="artist-time-dot" style="animation-delay:0.5s;"></div>22:00</div>
+            <div class="artist-name">???</div>
+            <div class="artist-type">SURPRISE ENCORE</div>
+            <div class="artist-tags">
+              <span class="artist-tag" style="color:#c084fc;border-color:rgba(192,132,252,0.3);">MYSTERY</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Schedule Timeline -->
+    <div class="timeline-section">
+      <div class="support-header">
+        <div class="support-label">ตารางการแสดง</div>
+        <div class="support-line"></div>
+      </div>
+      <div class="timeline-row">
+        <div style="display:flex;flex-direction:column;width:100%;gap:8px;">
+          <div class="timeline-item">
+            <div class="tl-time">17:00</div>
+            <div class="tl-info">
+              <div class="tl-name">DJ Khaled</div>
+              <div class="tl-type">OPENING DJ</div>
+            </div>
+            <div class="tl-dur">60 นาที</div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-time">17:15</div>
+            <div class="tl-info">
+              <div class="tl-name">Gunna</div>
+              <div class="tl-type">SUPPORTING ACT</div>
+            </div>
+            <div class="tl-dur">35 นาที</div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-time">18:00</div>
+            <div class="tl-info">
+              <div class="tl-name">Travis Scott</div>
+              <div class="tl-type">SUPPORTING ACT</div>
+            </div>
+            <div class="tl-dur">45 นาที</div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-time">18:50</div>
+            <div class="tl-info">
+              <div class="tl-name">21 Savage</div>
+              <div class="tl-type">SUPPORTING ACT</div>
+            </div>
+            <div class="tl-dur">40 นาที</div>
+          </div>
+          <div class="timeline-item" style="background:rgba(124,58,237,0.12);border-color:rgba(192,132,252,0.3);">
+            <div class="tl-time" style="color:#c084fc;">19:30</div>
+            <div class="tl-info">
+              <div class="tl-name" style="color:#c084fc;">Post Malone</div>
+              <div class="tl-type">MAIN HEADLINER</div>
+            </div>
+            <div class="tl-badge-main">★ HEADLINER</div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-time">21:30</div>
+            <div class="tl-info">
+              <div class="tl-name">Roddy Ricch + Encore</div>
+              <div class="tl-type">FINALE / SPECIAL GUEST</div>
+            </div>
+            <div class="tl-dur">30 นาที</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TAB: INFO -->
+  <div id="tab-info" class="tab-content">
+    <div class="section-header">
+      <span class="section-label">คำถามที่พบบ่อย</span>
+      <div class="section-line"></div>
+    </div>
+    <div id="faq-list">
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span>สามารถคืนบัตรได้หรือไม่?</span><span class="faq-arrow">+</span></div>
+        <div class="faq-a">บัตรที่จองแล้วไม่สามารถคืนได้ แต่สามารถโอนสิทธิ์ให้ผู้อื่นได้ภายใน 7 วันก่อนงาน โดยติดต่อฝ่ายบริการลูกค้าของเรา</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span>ของที่นำเข้างานได้มีอะไรบ้าง?</span><span class="faq-arrow">+</span></div>
+        <div class="faq-a">อนุญาตให้นำกล้องถ่ายภาพขนาดเล็ก, น้ำ 500ml, และของขวัญขนาดเล็กเข้าได้ ไม่อนุญาตกล้อง Professional, เครื่องดื่มแอลกอฮอล์, และอาหาร</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span>การเดินทางมาสนามราชมังคลา</span><span class="faq-arrow">+</span></div>
+        <div class="faq-a">BTS สายสุวรรณภูมิ: ลงสถานีหัวหมาก, รถไฟฟ้า MRT: ลงสถานีรามคำแหง, หรือรถยนต์ส่วนตัวทาง ถ.รามคำแหง แนะนำให้มาก่อนเวลา 2 ชั่วโมง</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span>Meet &amp; Greet มีขั้นตอนอย่างไร?</span><span class="faq-arrow">+</span></div>
+        <div class="faq-a">ผู้ถือบัตร VIP จะได้รับ wristband พิเศษ ณ จุดลงทะเบียน Meet &amp; Greet จะเริ่มเวลา 16:00-17:30 ที่ VIP Entrance ด้านข้างสนาม กรุณาตรงต่อเวลา</div>
+      </div>
+    </div>
+    <div class="contact-box">
+      <div style="font-size:11px;letter-spacing:3px;color:#c084fc;margin-bottom:12px;">ติดต่อเรา</div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.6);line-height:2;">
+        📧 support@worldtour2026.com<br>
+        📞 02-xxx-xxxx (จ-ศ 9:00-18:00)<br>
+        📍 สนามราชมังคลากีฬาสถาน กรุงเทพฯ
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  let selectedZone = null;
+  let selectedPrice = 0;
+  let qty = 1;
+  let selectedSeats = new Set();
+
+  function switchTab(name, btn) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function selectZone(el, name, price) {
+    document.querySelectorAll('.zone-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedZone = name;
+    selectedPrice = price;
+    qty = 1;
+    selectedSeats = new Set();
+    document.getElementById('no-select').style.display = 'none';
+    document.getElementById('booking-detail').style.display = 'block';
+    document.getElementById('panel-zone').textContent = 'ZONE ' + name;
+    document.getElementById('qty-display').textContent = '1';
+    generateSeats();
+    updatePrices();
+  }
+
+  function generateSeats() {
+    const row = document.getElementById('seat-row');
+    row.innerHTML = '';
+    const taken = [2, 5, 8, 11, 14];
+    for (let i = 1; i <= 20; i++) {
+      const s = document.createElement('div');
+      s.className = 'seat' + (taken.includes(i) ? ' taken' : '');
+      s.textContent = i;
+      if (!taken.includes(i)) s.onclick = () => toggleSeat(s, i);
+      row.appendChild(s);
+    }
+  }
+
+  function toggleSeat(el, num) {
+    if (selectedSeats.has(num)) {
+      selectedSeats.delete(num);
+      el.classList.remove('mine');
+    } else if (selectedSeats.size < qty) {
+      selectedSeats.add(num);
+      el.classList.add('mine');
+    } else {
+      showToast('เลือกที่นั่งครบแล้ว (' + qty + ' ที่)');
+    }
+  }
+
+  function changeQty(d) {
+    qty = Math.max(1, Math.min(6, qty + d));
+    document.getElementById('qty-display').textContent = qty;
+    if (selectedSeats.size > qty) {
+      selectedSeats = new Set([...selectedSeats].slice(0, qty));
+      let count = 0;
+      document.querySelectorAll('.seat.mine').forEach(s => { count++; if (count > qty) s.classList.remove('mine'); });
+    }
+    updatePrices();
+  }
+
+  function updatePrices() {
+    const unit = selectedPrice;
+    const fee = Math.round(unit * qty * 0.05);
+    const total = unit * qty + fee;
+    document.getElementById('unit-price').textContent = unit.toLocaleString() + ' THB';
+    document.getElementById('fee').textContent = fee.toLocaleString() + ' THB';
+    document.getElementById('total-price').textContent = total.toLocaleString() + ' THB';
+  }
+
+  function confirmBooking() {
+    if (!selectedZone) return;
+    const fee = Math.round(selectedPrice * qty * 0.05);
+    const total = selectedPrice * qty + fee;
+    showToast('✅ จอง ZONE ' + selectedZone + ' x' + qty + ' = ' + total.toLocaleString() + ' THB สำเร็จ!');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3500);
+  }
+
+  function toggleFaq(el) { el.classList.toggle('open'); }
+
+  function updateCountdown() {
+    const now = new Date();
+    const target = new Date('2026-04-07T17:00:00+07:00');
+    const diff = target - now;
+    if (diff > 0) {
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('cd-days').textContent = String(d).padStart(2,'0');
+      document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+      document.getElementById('cd-mins').textContent = String(m).padStart(2,'0');
+      document.getElementById('cd-secs').textContent = String(s).padStart(2,'0');
+    } else {
+      document.getElementById('countdown').innerHTML =
+        '<div style="font-family:\'Bebas Neue\',sans-serif;font-size:24px;letter-spacing:4px;color:#c084fc;">🎵 งานกำลังดำเนินอยู่!</div>';
+    }
+  }
+
+  (function createParticles() {
+    const c = document.getElementById('particles');
+    for (let i = 0; i < 20; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = Math.random() * 4 + 2;
+      const isPurple = Math.random() > 0.5;
+      p.style.cssText = [
+        'left:' + (Math.random() * 100) + '%',
+        'bottom:0',
+        'width:' + size + 'px',
+        'height:' + size + 'px',
+        'background:rgba(' + (isPurple ? '192,132,252' : '255,255,255') + ',' + (Math.random() * 0.6 + 0.2) + ')',
+        'animation-duration:' + (Math.random() * 4 + 3) + 's',
+        'animation-delay:' + (Math.random() * 5) + 's'
+      ].join(';');
+      c.appendChild(p);
+    }
+  })();
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
